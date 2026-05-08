@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SPECTRA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Fredoka',sans-serif;
+    background:linear-gradient(to bottom,#dff5ff,#ffe6f2);
+    color:#444;
+}
+
+/* HEADER */
+header{
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-bottom:4px solid #ffc4de;
+}
+
+h1{
+    color:#ff6fa7;
+    margin:0;
+    font-size:50px;
+}
+
+.sub{
+    color:#666;
+}
+
+/* PAGES */
+.page{
+    display:none;
+    padding:20px;
+}
+
+.active{
+    display:block;
+}
+
+/* CARD */
+.card{
+    background:white;
+    max-width:700px;
+    margin:20px auto;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+/* BUTTONS */
+button{
+    padding:12px 18px;
+    margin:8px;
+    border:none;
+    border-radius:20px;
+    background:#dff8ea;
+    cursor:pointer;
+    font-family:'Fredoka';
+    font-size:16px;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+.menuBtn{
+    background:#efe4ff;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:12px;
+    border:1px solid #ddd;
+    font-family:'Fredoka';
+}
+
+.points{
+    color:#ff6fa7;
+    font-size:28px;
+}
+
+.hidden{
+    display:none;
+}
+
+.correct{
+    color:green;
+}
+
+.wrong{
+    color:red;
+}
+
+.locked{
+    opacity:.5;
+    pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌈 SPECTRA</h1>
+<p class="sub">Scaffolded Platform for Enhanced Comprehension and Text Reading for ASD learners</p>
+</header>
+
+<!-- WELCOME -->
+<div id="welcome" class="page active">
+<div class="card">
+<h2>Welcome to SPECTRA!</h2>
+
+<p>Scaffolded Platform for Enhanced Comprehension and Text Reading for ASD learners</p>
+
+<p>Developed by SP01</p>
+
+<button onclick="showPage('account')">Get Started</button>
+</div>
+</div>
+
+<!-- CREATE ACCOUNT -->
+<div id="account" class="page">
+<div class="card">
+
+<h2>Create an Account</h2>
+
+<input id="fullname" placeholder="Full Name">
+<input id="grade" placeholder="Grade">
+<input id="section" placeholder="Section">
+<input id="username" placeholder="Username">
+
+<button onclick="toggleTerms()">Terms and Conditions</button>
+
+<div id="termsBox" class="hidden">
+<p>
+By using SPECTRA, you agree to use the website respectfully and responsibly.
+This website is designed for educational purposes for ASD learners.
+</p>
+
+<label>
+<input type="checkbox" id="agree">
+I Agree
+</label>
+</div>
+
+<p id="error" class="wrong"></p>
+
+<button onclick="createAccount()">Create Account</button>
+
+</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+
+<div class="card">
+
+<h2 id="welcomeUser">Welcome!</h2>
+
+<p class="points">⭐ Points: <span id="points">0</span></p>
+
+<button onclick="showPage('stories')">Stories</button>
+
+<button onclick="showPage('games')">Games</button>
+
+<button onclick="toggleMenu()">Menu</button>
+
+<div id="menuBox" class="hidden">
+
+<button class="menuBtn" onclick="showPage('settings')">Settings</button>
+
+<button class="menuBtn" onclick="showPage('profile')">Profile</button>
+
+<button class="menuBtn" onclick="logout()">Log Out</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STORIES -->
+<div id="stories" class="page">
+
+<div class="card">
+
+<h2>📚 Stories</h2>
+
+<button onclick="showPage('level1')">Level 1</button>
+
+<button id="lvl2" class="locked">Level 2 🔒</button>
+
+<button id="lvl3" class="locked">Level 3 🔒</button>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+</div>
+
+<!-- LEVEL 1 PAGE 1 -->
+<div id="level1" class="page">
+
+<div class="card">
+
+<h2>Benji's Big Red Balloon</h2>
+
+<p>
+Benji the bear is at the park.
+He is holding a Big Red Balloon.
+The sun is shining, and the grass is very green.
+Benji is smiling because he loves his balloon.
+</p>
+
+<button onclick="showPage('checkpoint1')">Next</button>
+
+</div>
+
+</div>
+
+<!-- CHECKPOINT 1 -->
+<div id="checkpoint1" class="page">
+
+<div class="card">
+
+<h2>⏸ STOP & CHECK!</h2>
+
+<p>What color is Benji's balloon?</p>
+
+<button onclick="wrongAnswer()">Blue 🔵</button>
+
+<button onclick="correctAnswer()">Red 🔴</button>
+
+<button onclick="wrongAnswer()">Yellow 🟡</button>
+
+<br>
+
+<button onclick="useHint('Look at the picture of the balloon!')">
+💡 Hint Button
+</button>
+
+<p id="feedback1"></p>
+
+</div>
+
+</div>
+
+<!-- LEVEL 1 PAGE 2 -->
+<div id="level1page2" class="page">
+
+<div class="card">
+
+<p>
+Whoosh! A big wind blows.
+Benji’s balloon flies up into the Mango Tree.
+Oh no! Benji cannot reach it.
+He needs a long stick to get it back.
+</p>
+
+<button onclick="showPage('checkpoint2')">Next</button>
+
+</div>
+
+</div>
+
+<!-- CHECKPOINT 2 -->
+<div id="checkpoint2" class="page">
+
+<div class="card">
+
+<h2>⏸ STOP & CHECK!</h2>
+
+<p>Where did the balloon go?</p>
+
+<button onclick="wrongAnswer()">Under the bench</button>
+
+<button onclick="finishLevel1()">Up in the Mango Tree</button>
+
+<button onclick="wrongAnswer()">Into the water</button>
+
+<br>
+
+<button onclick="useHint('It is stuck high up in the leaves!')">
+💡 Hint Button
+</button>
+
+<p id="feedback2"></p>
+
+</div>
+
+</div>
+
+<!-- GAMES -->
+<div id="games" class="page">
+
+<div class="card">
+
+<h2>🎮 Games</h2>
+
+<p>Coming Soon...</p>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="page">
+
+<div class="card">
+
+<h2>⚙ Settings</h2>
+
+<label>Music:</label>
+
+<select>
+<option>On</option>
+<option>Off</option>
+</select>
+
+<br><br>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="page">
+
+<div class="card">
+
+<h2>User Profile Dashboard</h2>
+
+<p id="profileName"></p>
+
+<p class="points">
+⭐ Total Points:
+<span id="profilePoints">0</span>
+</p>
+
+<button onclick="showPage('home')">Back</button>
+
+</div>
+
+</div>
+
+<script>
+
+let totalPoints = 0;
+let usedHint = false;
+let hadWrong = false;
+
+/* PAGE NAVIGATION */
+function showPage(id){
+
+    document.querySelectorAll('.page').forEach(page=>{
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+}
+
+/* TERMS */
+function toggleTerms(){
+
+    document.getElementById('termsBox')
+    .classList.toggle('hidden');
+}
+
+/* CREATE ACCOUNT */
+function createAccount(){
+
+    let fullname = document.getElementById('fullname').value;
+    let grade = document.getElementById('grade').value;
+    let section = document.getElementById('section').value;
+    let username = document.getElementById('username').value;
+    let agree = document.getElementById('agree').checked;
+
+    if(
+        fullname === "" ||
+        grade === "" ||
+        section === "" ||
+        username === ""
+    ){
+        document.getElementById('error').innerText =
+        "Please fill all fields.";
+        return;
+    }
+
+    if(!agree){
+        document.getElementById('error').innerText =
+        "Please agree to the Terms and Conditions.";
+        return;
+    }
+
+    document.getElementById('welcomeUser').innerText =
+    "Welcome @" + username + "!";
+
+    document.getElementById('profileName').innerText =
+    "👤 @" + username;
+
+    showPage('home');
+}
+
+/* MENU */
+function toggleMenu(){
+
+    document.getElementById('menuBox')
+    .classList.toggle('hidden');
+}
+
+/* LOGOUT */
+function logout(){
+
+    location.reload();
+}
+
+/* HINT */
+function useHint(message){
+
+    usedHint = true;
+
+    alert(message + "\n\n-2 Hint Cost");
+}
+
+/* WRONG ANSWER */
+function wrongAnswer(){
+
+    hadWrong = true;
+
+    alert("❌ Try Again!");
+}
+
+/* CORRECT ANSWER */
+function correctAnswer(){
+
+    let earned = 0;
+
+    if(usedHint){
+        earned = 0;
+    }
+    else if(hadWrong){
+        earned = 3;
+    }
+    else{
+        earned = 5;
+    }
+
+    totalPoints += earned;
+
+    document.getElementById('points').innerText =
+    totalPoints;
+
+    document.getElementById('profilePoints').innerText =
+    totalPoints;
+
+    alert("✅ Very Good! +" + earned + " points");
+
+    usedHint = false;
+    hadWrong = false;
+
+    showPage('level1page2');
+}
+
+/* FINISH LEVEL */
+function finishLevel1(){
+
+    let earned = 0;
+
+    if(usedHint){
+        earned = 0;
+    }
+    else if(hadWrong){
+        earned = 3;
+    }
+    else{
+        earned = 5;
+    }
+
+    totalPoints += earned;
+
+    document.getElementById('points').innerText =
+    totalPoints;
+
+    document.getElementById('profilePoints').innerText =
+    totalPoints;
+
+    alert("🎉 Level 1 Complete! +" + earned + " points");
+
+    document.getElementById('lvl2')
+    .classList.remove('locked');
+
+    document.getElementById('lvl3')
+    .classList.remove('locked');
+
+    usedHint = false;
+    hadWrong = false;
+
+    showPage('stories');
+}
+
+</script>
+
+</body>
+</html>
